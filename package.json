@@ -1,0 +1,12 @@
+{
+  "name": "short-video-script-generator",
+  "version": "1.0.0",
+  "description": "A mobile-first short video script generator built with Node.js, Express, HTML, CSS, and JavaScript.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

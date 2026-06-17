@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>短视频脚本生成器</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="logo-mark">Script<span>Pro</span></div>
+        <button id="topWechatBtn" class="wechat-top-btn" type="button">复制微信号</button>
+      </header>
+
+      <section class="hero">
+        <div class="brand">AI Script Studio</div>
+        <h1>🔥 免费生成爆款短视频脚本</h1>
+        <p>适用于抖音 / 小红书，输入主题即可生成可直接拍摄的短视频脚本。</p>
+        <div class="hero-proof">每天帮助10000+创作者生成内容</div>
+      </section>
+
+      <section class="generator-panel" aria-label="脚本生成表单">
+        <div class="lead-card">
+          <div>
+            <span class="plan-badge">免费工具</span>
+            <strong>高级脚本优化服务仅在微信提供</strong>
+          </div>
+          <p>先免费生成脚本，再根据结果添加微信获取带货脚本、爆款优化和定制脚本服务。</p>
+        </div>
+
+        <label for="topic">短视频主题</label>
+        <div class="input-row">
+          <input
+            id="topic"
+            type="text"
+            maxlength="60"
+            placeholder="例如：副业赚钱、健身减脂、职场沟通"
+            autocomplete="off"
+          />
+          <button id="generateBtn" type="button">立即生成脚本</button>
+        </div>
+
+        <div id="loading" class="loading hidden" aria-live="polite">
+          <span class="spinner"></span>
+          <span>生成中...</span>
+        </div>
+        <p id="errorText" class="error-text" role="alert"></p>
+      </section>
+
+      <section id="result" class="result hidden" aria-live="polite">
+        <div class="result-actions">
+          <div>
+            <span class="eyebrow">免费生成结果</span>
+            <h2>可直接拍摄的脚本包</h2>
+          </div>
+          <button id="copyBtn" class="copy-btn" type="button">一键复制全部内容</button>
+        </div>
+
+        <div class="output-grid">
+          <article class="result-card titles-card">
+            <div class="card-heading">
+              <span class="card-icon">🔥</span>
+              <h2>爆款标题</h2>
+            </div>
+            <div id="titles" class="list"></div>
+          </article>
+
+          <article class="result-card hook-card">
+            <div class="card-heading">
+              <span class="card-icon">⚡</span>
+              <h2>钩子</h2>
+            </div>
+            <p id="hook"></p>
+          </article>
+
+          <article class="result-card script-card">
+            <div class="card-heading">
+              <span class="card-icon">🎬</span>
+              <h2>完整脚本</h2>
+            </div>
+            <div id="content"></div>
+            <div class="conversion-box">
+              <h3>结尾转化</h3>
+              <p id="ending"></p>
+            </div>
+          </article>
+
+          <article class="result-card closing-card">
+            <div class="card-heading">
+              <span class="card-icon">🎯</span>
+              <h2>结尾话术</h2>
+            </div>
+            <div id="closings" class="list"></div>
+          </article>
+        </div>
+
+        <section class="wechat-lead-card">
+          <span>进阶服务</span>
+          <h2>📌 想要“高转化带货脚本 / 爆款脚本优化 / 定制脚本”？</h2>
+          <p>👉 添加微信获取进阶服务。把你生成的脚本发来，我可以继续帮你优化开头钩子、成交话术和拍摄结构。</p>
+          <div class="wechat-row">
+            <strong>WeChat ID: <span id="wechatId">xxx</span></strong>
+            <button id="copyWechatBtn" class="copy-wechat-btn" type="button">点击复制微信号</button>
+          </div>
+          <button id="copyAndWechatBtn" class="combo-btn" type="button">复制结果 + 提示添加微信</button>
+        </section>
+      </section>
+
+      <section class="trust-panel">
+        <div>
+          <strong>3</strong>
+          <span>标题方向</span>
+        </div>
+        <div>
+          <strong>1</strong>
+          <span>完整脚本</span>
+        </div>
+        <div>
+          <strong>3</strong>
+          <span>转化话术</span>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
